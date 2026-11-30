@@ -148,7 +148,7 @@
                         </div>
                         <div class="input-group">
                             <label>Emulsion Type</label>
-                            <select id="emulsionSelect" class="text-input" disabled>
+                            <select id="emulsionSelect" class="text-input">
                                 <option value="dual-cure">Ecotex - PWR Water Resistant Emulsion</option>
                                 <option value="diazo">Baselayr Complete Emulsion System</option>
                                 <option value="capillary-film">Chromaline CTR Photopolymer Emulsion</option>
@@ -344,8 +344,6 @@
             display.textContent = code;
             display.classList.add('active');
             
-            if(currentAction === 'INTAKE') document.getElementById('emulsionSelect').disabled = false;
-            
             const btn = document.getElementById('submitBtn');
             btn.textContent = 'LOG SCREEN TO DATABASE';
             btn.classList.add('ready');
@@ -367,7 +365,6 @@
                 btnIntake.classList.add('selected');
                 btnReturn.classList.remove('selected');
                 procFields.classList.remove('hidden');
-                document.getElementById('emulsionSelect').disabled = !currentBarcode;
             } else {
                 btnReturn.classList.add('selected');
                 btnIntake.classList.remove('selected');
